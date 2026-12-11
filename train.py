@@ -3,6 +3,8 @@ import zipfile
 from pathlib import Path
 
 import joblib
+
+from model_artifact import write_manifest
 import numpy as np
 import pandas as pd
 from openpyxl import load_workbook
@@ -179,6 +181,7 @@ def main():
     future["forecast_units"] = np.expm1(final.predict(future.drop(columns=["date", "sku"]))).clip(0)
     future[["date", "sku", "forecast_units"]].to_csv(OUT / "next_14_days.csv", index=False)
     joblib.dump(final, OUT / "forecast_model.joblib")
+    write_manifest(OUT / "forecast_model.joblib")
     results = {"dataset": "UCI Online Retail", "skus": int(len(top)), "channels": 1,
                "forecast_start": str(demand.index[start].date()), "forecast_end": str(demand.index[-1].date()),
                "rolling_origins": len(folds), "horizon_days": HORIZON, "wape": errors,
