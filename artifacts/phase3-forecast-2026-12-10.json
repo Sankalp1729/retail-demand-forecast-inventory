@@ -1,0 +1,187 @@
+{
+  "provenance": {
+    "command": [
+      "python.exe",
+      "-B",
+      "-u",
+      "phase3_forecast.py"
+    ],
+    "git_commit": "51ce934bccd4544312860163cae8c5199b818d82",
+    "protocol_commit": "e17080b058dfef576bc030c2e914c5e60fcfd73e",
+    "protocol_sha256": "884beebeeecfeefc94e028292fecd2bf30fea187bfab6cee99a44042ad1372cf",
+    "started_at_utc": "2026-12-10T17:33:28.671165+00:00",
+    "input": {
+      "file": "online-retail.zip",
+      "url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+      "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b"
+    },
+    "model_seed": 42,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "os": "Windows-10-10.0.26300-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "xgboost": "2.0.1",
+      "openpyxl": "3.1.2",
+      "joblib": "1.5.3"
+    },
+    "run_directory": "artifacts/phase3-forecast-run-20261210T173328.671165Z",
+    "prior_result_sha256": "8485bb88baf0e009b98ae589e1c22b8cfd2834ba54b14c1c496468b4320f2f8e"
+  },
+  "data_basis": "Historical UK purchases, simulated lost-sales inventory",
+  "skus": 30,
+  "forecast_rows": 2520,
+  "holdout_origins": 6,
+  "validation_start": "2011-07-18",
+  "holdout_start": "2011-09-12",
+  "holdout_end_inclusive": "2011-12-04",
+  "holdout_zero_sales_share": 0.25436507936507935,
+  "mase_unscaled_rows": 0,
+  "interval_nominal_coverage": 0.9,
+  "forecast_metrics": {
+    "seasonal_naive": {
+      "wape": 1.1317783883954247,
+      "seasonal_mase": 0.9741377048288953,
+      "interval_coverage": 0.9043650793650794,
+      "mean_interval_width_units": 250.66666666666666,
+      "coverage_by_lead_week": {
+        "1": 0.8992063492063492,
+        "2": 0.9095238095238095
+      }
+    },
+    "gradient_boosting": {
+      "wape": 0.808161343224011,
+      "seasonal_mase": 0.6881740060727362,
+      "interval_coverage": 0.9063492063492063,
+      "mean_interval_width_units": 160.05168397657218,
+      "coverage_by_lead_week": {
+        "1": 0.9174603174603174,
+        "2": 0.8952380952380953
+      }
+    },
+    "tsb": {
+      "wape": 0.963239987305895,
+      "seasonal_mase": 0.8252900723230967,
+      "interval_coverage": 0.8968253968253969,
+      "mean_interval_width_units": 186.87064722849183,
+      "coverage_by_lead_week": {
+        "1": 0.9071428571428571,
+        "2": 0.8865079365079365
+      }
+    }
+  },
+  "validation_selected_policies": {
+    "seasonal_naive": {
+      "multiplier": 1.25,
+      "unit_fill_rate": 0.9064040530540217,
+      "demand_units": 87835,
+      "unfilled_units": 8221,
+      "average_daily_on_hand": 37972.142857142855
+    },
+    "gradient_boosting": {
+      "multiplier": 1.5,
+      "unit_fill_rate": 0.8968292821768088,
+      "demand_units": 87835,
+      "unfilled_units": 9062,
+      "average_daily_on_hand": 23730.821428571428
+    },
+    "tsb": {
+      "multiplier": 1.0,
+      "unit_fill_rate": 0.8951898445949792,
+      "demand_units": 87835,
+      "unfilled_units": 9206,
+      "average_daily_on_hand": 33006.66071428572
+    }
+  },
+  "frozen_policies_holdout": {
+    "seasonal_naive": {
+      "multiplier": 1.25,
+      "unit_fill_rate": 0.9092338168573072,
+      "demand_units": 156490,
+      "unfilled_units": 14204,
+      "average_daily_on_hand": 36097.27380952381
+    },
+    "gradient_boosting": {
+      "multiplier": 1.5,
+      "unit_fill_rate": 0.8406224039874752,
+      "demand_units": 156490,
+      "unfilled_units": 24941,
+      "average_daily_on_hand": 20349.059523809523
+    },
+    "tsb": {
+      "multiplier": 1.0,
+      "unit_fill_rate": 0.871378362834686,
+      "demand_units": 156490,
+      "unfilled_units": 20128,
+      "average_daily_on_hand": 22549.785714285714
+    }
+  },
+  "simulated_holdout_service_matched": {
+    "seasonal_naive": {
+      "status": "matched_in_expectation",
+      "lower": {
+        "multiplier": 1.0,
+        "unit_fill_rate": 0.8952584829701579,
+        "demand_units": 156490,
+        "unfilled_units": 16391,
+        "average_daily_on_hand": 32234.369047619046
+      },
+      "upper": {
+        "multiplier": 1.25,
+        "unit_fill_rate": 0.9092338168573072,
+        "demand_units": 156490,
+        "unfilled_units": 14204,
+        "average_daily_on_hand": 36097.27380952381
+      },
+      "upper_weight": 0.33927754915409214,
+      "expected_fill_rate": 0.9000000000000001,
+      "expected_average_daily_on_hand": 33544.965907853766
+    },
+    "gradient_boosting": {
+      "status": "matched_in_expectation",
+      "lower": {
+        "multiplier": 2.0,
+        "unit_fill_rate": 0.8887596651543229,
+        "demand_units": 156490,
+        "unfilled_units": 17408,
+        "average_daily_on_hand": 29036.119047619046
+      },
+      "upper": {
+        "multiplier": 2.25,
+        "unit_fill_rate": 0.9052846827273309,
+        "demand_units": 156490,
+        "unfilled_units": 14822,
+        "average_daily_on_hand": 33607.02380952381
+      },
+      "upper_weight": 0.6802010827532871,
+      "expected_fill_rate": 0.9,
+      "expected_average_daily_on_hand": 32145.253415828825
+    },
+    "tsb": {
+      "status": "matched_in_expectation",
+      "lower": {
+        "multiplier": 1.25,
+        "unit_fill_rate": 0.8955396510959167,
+        "demand_units": 156490,
+        "unfilled_units": 16347,
+        "average_daily_on_hand": 26732.821428571428
+      },
+      "upper": {
+        "multiplier": 1.5,
+        "unit_fill_rate": 0.9109336059812129,
+        "demand_units": 156490,
+        "unfilled_units": 13938,
+        "average_daily_on_hand": 31187.214285714286
+      },
+      "upper_weight": 0.28974678289746725,
+      "expected_fill_rate": 0.8999999999999999,
+      "expected_average_daily_on_hand": 28023.46742869003
+    }
+  },
+  "target_fill": 0.9,
+  "evidence_sha256": {
+    "validation-freeze.json": "6c3f54a7b58827b6a142bad742b3844aeec0d905421826964ce9f9a856760b06",
+    "inventory-frontiers.csv": "a53d55e4c47a25427cb4aad155cfbd8328328e403990852939717eef67881c64",
+    "holdout-intervals.csv": "02100efc1580131dbb590a6c58451520d733ae5aedede20170797e49ff66653e"
+  }
+}

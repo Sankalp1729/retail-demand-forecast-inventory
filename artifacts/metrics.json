@@ -1,0 +1,35 @@
+{
+  "dataset": "UCI Online Retail",
+  "skus": 30,
+  "channels": 1,
+  "forecast_start": "2011-09-12",
+  "forecast_end": "2011-12-04",
+  "rolling_origins": 6,
+  "horizon_days": 14,
+  "wape": {
+    "seasonal_naive": 1.1317783883954247,
+    "gradient_boosting": 0.808161343224011
+  },
+  "simulation_lead_days": 7,
+  "simulation_review_days": 7,
+  "simulation_validation_start": "2011-07-18",
+  "simulation_validation_target_fill_rate": 0.9,
+  "simulation": {
+    "seasonal_naive": {
+      "unit_fill_rate": 0.9215221419899035,
+      "demand_units": 156490,
+      "unfilled_units": 12281,
+      "average_daily_on_hand": 40147.42857142857,
+      "selected_safety_stock_multiplier": 1.5,
+      "validation_unit_fill_rate": 0.9194740137758297
+    },
+    "gradient_boosting": {
+      "unit_fill_rate": 0.8887596651543229,
+      "demand_units": 156490,
+      "unfilled_units": 17408,
+      "average_daily_on_hand": 29036.119047619046,
+      "selected_safety_stock_multiplier": 2.0,
+      "validation_unit_fill_rate": 0.9229350486708032
+    }
+  }
+}
