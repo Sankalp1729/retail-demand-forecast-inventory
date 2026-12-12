@@ -1,0 +1,50 @@
+{
+  "id": "retail-inventory-stage-b4-v3",
+  "frozen_on": "2026-12-12",
+  "input": {
+    "file": "online-retail-ii.zip",
+    "url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "attribution": "Daqing Chen (2012), UCI Online Retail II, doi:10.24432/C5CG6D, CC BY 4.0"
+  },
+  "dates": {
+    "start": "2009-12-07",
+    "validation": "2011-07-18",
+    "holdout": "2011-09-12",
+    "end_exclusive": "2011-12-05"
+  },
+  "seed": 42,
+  "bootstrap_seed": 73044,
+  "bootstrap_draws": 2000,
+  "filter": "Read both sheets. UK transactions with positive quantity and price; exclude cancellations and non-product codes (first five characters must be digits). Treat missing SKU-days as zero observed demand.",
+  "portfolio": "Freeze top 30 by sales volume before validation. Draw 30 uniformly from other SKUs with at least 12 positive-day observations before validation for robustness.",
+  "features": "Re-use original 14-day XGBoost features and architecture; add same-weekday 52-week lag at all leads, missing if not yet observed. Refit every four weekly review origins, after prior targets have fully matured.",
+  "baselines": [
+    "seasonal_naive",
+    "last_year",
+    "tsb",
+    "croston_sba",
+    "gradient_boosting"
+  ],
+  "smoothing": 0.1,
+  "adi_threshold": 1.32,
+  "cv_squared_threshold": 0.49,
+  "policy": {
+    "target_fill": 0.9,
+    "buffer_step": 0.1,
+    "max_multiplier": 10,
+    "selection": "Closest validation fill to 90%, break ties by lower stock then smaller multiplier; all deployment cutoffs frozen before forecasting holdout",
+    "matched_service": "Retrospective two-policy mixture in expectation, only if 90% is bracketed",
+    "stockout_to_holding_unit_day": [
+      0.5,
+      1,
+      2,
+      5,
+      10,
+      20,
+      50
+    ]
+  },
+  "coverage": 0.9,
+  "evaluation": "Weekly inventory updates with a seven-day lead; point forecasts evaluated on nonoverlapping 14-day origins. Seasonal MASE uses pre-origin lag-7 scale. Bootstrap full calendar weeks, pairing sampled weeks across models."
+}
