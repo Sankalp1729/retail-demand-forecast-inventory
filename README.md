@@ -21,6 +21,8 @@ Weekly bootstrap bounds, ADI/CV² class breakdowns, the 90%-fill retrospective m
 
 Reproduce with `python stage_b4.py --fetch --output runtime/stage-b4-reproduction` from a clean checkout with the locked environment. Sales by SKU-day omit lost demand and cannot measure it directly. Inventory and costs are simulated.
 
+Gradient boosting had the lowest WAPE in both portfolios. For the top-volume SKUs it held 139,970 units at 97.31% fill, while the 52-week baseline held 106,317 at 97.90% fill. The 52-week baseline had the lowest simulated cost across the reported ratios for the top-volume portfolio. TSB had the lowest cost across the same ratios for the random portfolio. [Stage B4 learning notes](docs/LEARN/stage-b4.md)
+
 ## Problem
 
 Forecast daily units for 30 SKUs in one UK e-commerce channel. The pooled XGBoost model uses log-transformed targets, historical SKU demand, weekday and month. The seasonal-naive baseline repeats demand from the last occurrence of each weekday.
