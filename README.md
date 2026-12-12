@@ -1,5 +1,26 @@
 # Demand Forecasting and Inventory Optimisation
 
+## Stage B4 two-year replay
+
+Online Retail II adds the prior-year seasonal signal. Weekly forecasts feed inventory with seven-day lead time. The validation rule selects the buffer closest to 90% service and freezes it before the holdout. Forecasts are evaluated on nonoverlapping 14-day windows. The second portfolio samples a separate 30 SKUs before validation.
+
+| Simulated portfolio | Model | WAPE | MASE | Frozen-policy fill | Average daily stock | Nominal 90% interval coverage |
+|---|---|---:|---:|---:|---:|---:|
+| top 30 | seasonal naive | 120.08% | 0.880 | 97.33% | 107,548 | 88.73% |
+| top 30 | last year | 170.98% | 1.215 | 97.90% | 106,317 | 88.37% |
+| top 30 | tsb | 100.94% | 0.723 | 97.52% | 113,106 | 87.42% |
+| top 30 | croston sba | 100.23% | 0.726 | 97.46% | 114,633 | 85.20% |
+| top 30 | gradient boosting | 81.68% | 0.576 | 97.31% | 139,970 | 88.33% |
+| random 30 | seasonal naive | 119.99% | 0.838 | 98.33% | 9,300 | 92.34% |
+| random 30 | last year | 174.55% | 1.503 | 99.45% | 12,115 | 89.92% |
+| random 30 | tsb | 100.45% | 0.743 | 98.00% | 8,578 | 89.48% |
+| random 30 | croston sba | 103.48% | 1.110 | 98.02% | 9,193 | 89.92% |
+| random 30 | gradient boosting | 84.85% | 0.635 | 97.97% | 8,860 | 87.30% |
+
+Weekly bootstrap bounds, ADI/CV² class breakdowns, the 90%-fill retrospective mixtures where bracketed, and holding-versus-stockout sweeps are in the saved report. The older one-year evaluation stays in the historical section. [Stage B4 evidence](reports/stage-b4-2026-12-12.json) · [Frozen protocol](protocols/stage-b4-v3.json) · [Daqing Chen, UCI Online Retail II, CC BY 4.0](https://doi.org/10.24432/C5CG6D)
+
+Reproduce with `python stage_b4.py --fetch --output runtime/stage-b4-reproduction` from a clean checkout with the locked environment. Sales by SKU-day omit lost demand and cannot measure it directly. Inventory and costs are simulated.
+
 ## Problem
 
 Forecast daily units for 30 SKUs in one UK e-commerce channel. The pooled XGBoost model uses log-transformed targets, historical SKU demand, weekday and month. The seasonal-naive baseline repeats demand from the last occurrence of each weekday.

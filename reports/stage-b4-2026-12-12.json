@@ -1,0 +1,861 @@
+{
+  "basis": "Historical UCI purchases and simulated inventory; first evaluation of frozen Online Retail II protocol",
+  "dates": {
+    "start": "2009-12-07",
+    "validation": "2011-07-18",
+    "holdout": "2011-09-12",
+    "end_exclusive": "2011-12-05"
+  },
+  "input": {
+    "file": "online-retail-ii.zip",
+    "url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+    "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "attribution": "Daqing Chen (2012), UCI Online Retail II, doi:10.24432/C5CG6D, CC BY 4.0"
+  },
+  "cohorts": {
+    "top_30": {
+      "n_skus": 30,
+      "class_counts": {
+        "lumpy": 23,
+        "erratic": 7
+      },
+      "models": {
+        "seasonal_naive": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 1.2007569480807854,
+            "mase": 0.8800933927411481
+          },
+          "classes": {
+            "erratic": {
+              "rows": 588,
+              "wape": 1.0615411900328102,
+              "mase": 0.924757557378373
+            },
+            "lumpy": {
+              "rows": 1932,
+              "wape": 1.2601336976768374,
+              "mase": 0.8664999513298188
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 4.1,
+            "unit_fill_rate": 0.9732549430300459,
+            "demand_units": 150869,
+            "unfilled_units": 4035,
+            "average_daily_on_hand": 107547.96428571429
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 1.1,
+              "unit_fill_rate": 0.8988659035322034,
+              "demand_units": 150869,
+              "unfilled_units": 15258,
+              "average_daily_on_hand": 40737.583333333336
+            },
+            "upper": {
+              "multiplier": 1.2,
+              "unit_fill_rate": 0.9047849458802006,
+              "demand_units": 150869,
+              "unfilled_units": 14365,
+              "average_daily_on_hand": 42712.583333333336
+            },
+            "upper_weight": 0.191601343785003,
+            "expected_fill_rate": 0.8999999999999999,
+            "expected_average_daily_on_hand": 41115.995987308714
+          },
+          "intervals": {
+            "coverage": 0.8873015873015873,
+            "mean_width": 275.3801587301587,
+            "bootstrap_ci95": {
+              "wape": [
+                1.0976789528593263,
+                1.3554798227112503
+              ],
+              "mase": [
+                0.8256611282588188,
+                0.9395964347410861
+              ],
+              "average_daily_on_hand": [
+                87331.48422619047,
+                123276.95357142856
+              ]
+            }
+          }
+        },
+        "last_year": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 1.7097548204071082,
+            "mase": 1.215239453299267
+          },
+          "classes": {
+            "erratic": {
+              "rows": 588,
+              "wape": 1.44211669770329,
+              "mase": 1.2886658201979235
+            },
+            "lumpy": {
+              "rows": 1932,
+              "wape": 1.8239048420495267,
+              "mase": 1.1928922981561971
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 3.4,
+            "unit_fill_rate": 0.9789883939046458,
+            "demand_units": 150869,
+            "unfilled_units": 3170,
+            "average_daily_on_hand": 106316.82142857143
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 0.3,
+              "unit_fill_rate": 0.8941929753627319,
+              "demand_units": 150869,
+              "unfilled_units": 15963,
+              "average_daily_on_hand": 38263.892857142855
+            },
+            "upper": {
+              "multiplier": 0.4,
+              "unit_fill_rate": 0.906103970994704,
+              "demand_units": 150869,
+              "unfilled_units": 14166,
+              "average_daily_on_hand": 40022.67857142857
+            },
+            "upper_weight": 0.4875347801892083,
+            "expected_fill_rate": 0.9000000000000001,
+            "expected_average_daily_on_hand": 39121.362063757064
+          },
+          "intervals": {
+            "coverage": 0.8837301587301587,
+            "mean_width": 280.8809523809524,
+            "bootstrap_ci95": {
+              "wape": [
+                1.446497651035734,
+                1.9882342550530803
+              ],
+              "mase": [
+                1.0228165338788016,
+                1.4121533485721478
+              ],
+              "average_daily_on_hand": [
+                85397.15535714287,
+                124316.37589285716
+              ]
+            }
+          }
+        },
+        "tsb": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 1.009449493975379,
+            "mase": 0.7225712899723195
+          },
+          "classes": {
+            "erratic": {
+              "rows": 588,
+              "wape": 0.8570823679760111,
+              "mase": 0.7339056691994905
+            },
+            "lumpy": {
+              "rows": 1932,
+              "wape": 1.0744354180833156,
+              "mase": 0.7191216962944845
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 4.5,
+            "unit_fill_rate": 0.9751970252338121,
+            "demand_units": 150869,
+            "unfilled_units": 3742,
+            "average_daily_on_hand": 113105.58333333333
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 1.3,
+              "unit_fill_rate": 0.8957506180858891,
+              "demand_units": 150869,
+              "unfilled_units": 15728,
+              "average_daily_on_hand": 35014.17857142857
+            },
+            "upper": {
+              "multiplier": 1.4,
+              "unit_fill_rate": 0.9023788849929409,
+              "demand_units": 150869,
+              "unfilled_units": 14728,
+              "average_daily_on_hand": 37243.71428571428
+            },
+            "upper_weight": 0.6410999999999992,
+            "expected_fill_rate": 0.8999999999999999,
+            "expected_average_daily_on_hand": 36443.53391785714
+          },
+          "intervals": {
+            "coverage": 0.8742063492063492,
+            "mean_width": 183.5192689187411,
+            "bootstrap_ci95": {
+              "wape": [
+                0.9579014402955532,
+                1.0769461628076704
+              ],
+              "mase": [
+                0.6684431734403679,
+                0.7792732484767347
+              ],
+              "average_daily_on_hand": [
+                92237.54523809525,
+                129400.09077380951
+              ]
+            }
+          }
+        },
+        "croston_sba": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 1.0023090399844556,
+            "mase": 0.725737466715843
+          },
+          "classes": {
+            "erratic": {
+              "rows": 588,
+              "wape": 0.8405308684308955,
+              "mase": 0.7210769884877358
+            },
+            "lumpy": {
+              "rows": 1932,
+              "wape": 1.071308858087896,
+              "mase": 0.7271558731330933
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 4.6,
+            "unit_fill_rate": 0.9745673398776422,
+            "demand_units": 150869,
+            "unfilled_units": 3837,
+            "average_daily_on_hand": 114633.26190476191
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 1.4,
+              "unit_fill_rate": 0.897652930688213,
+              "demand_units": 150869,
+              "unfilled_units": 15441,
+              "average_daily_on_hand": 36160.869047619046
+            },
+            "upper": {
+              "multiplier": 1.5,
+              "unit_fill_rate": 0.9044535325348482,
+              "demand_units": 150869,
+              "unfilled_units": 14415,
+              "average_daily_on_hand": 38407.166666666664
+            },
+            "upper_weight": 0.34512670565302245,
+            "expected_fill_rate": 0.8999999999999999,
+            "expected_average_daily_on_hand": 36936.12634479717
+          },
+          "intervals": {
+            "coverage": 0.851984126984127,
+            "mean_width": 161.98502627372844,
+            "bootstrap_ci95": {
+              "wape": [
+                0.9452057975410262,
+                1.0768465277802417
+              ],
+              "mase": [
+                0.6724917316912492,
+                0.7808552944092247
+              ],
+              "average_daily_on_hand": [
+                93508.65595238096,
+                131088.77470238094
+              ]
+            }
+          }
+        },
+        "gradient_boosting": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 0.8168050375951983,
+            "mase": 0.5756896128264994
+          },
+          "classes": {
+            "erratic": {
+              "rows": 588,
+              "wape": 0.7095506382392713,
+              "mase": 0.6147439397704649
+            },
+            "lumpy": {
+              "rows": 1932,
+              "wape": 0.862549985601998,
+              "mase": 0.5638035133218143
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 6.1,
+            "unit_fill_rate": 0.973135634225719,
+            "demand_units": 150869,
+            "unfilled_units": 4053,
+            "average_daily_on_hand": 139969.54761904763
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 2.2,
+              "unit_fill_rate": 0.8994094214185817,
+              "demand_units": 150869,
+              "unfilled_units": 15176,
+              "average_daily_on_hand": 42328.95238095238
+            },
+            "upper": {
+              "multiplier": 2.3,
+              "unit_fill_rate": 0.9072572894365311,
+              "demand_units": 150869,
+              "unfilled_units": 13992,
+              "average_daily_on_hand": 44610.666666666664
+            },
+            "upper_weight": 0.07525337837837764,
+            "expected_fill_rate": 0.8999999999999999,
+            "expected_average_daily_on_hand": 42500.659089446584
+          },
+          "intervals": {
+            "coverage": 0.8833333333333333,
+            "mean_width": 142.16975973499933,
+            "bootstrap_ci95": {
+              "wape": [
+                0.7888950779118842,
+                0.8457351054004477
+              ],
+              "mase": [
+                0.5002404332669651,
+                0.650367872079807
+              ],
+              "average_daily_on_hand": [
+                113515.86755952383,
+                160918.07083333336
+              ]
+            }
+          }
+        }
+      },
+      "cost_sweep": [
+        {
+          "stockout_to_unit_day_holding": 0.5,
+          "cost": {
+            "seasonal_naive": 9036046.5,
+            "last_year": 8932198.0,
+            "tsb": 9502740.0,
+            "croston_sba": 9631112.5,
+            "gradient_boosting": 11759468.500000002
+          },
+          "lowest_cost": "last_year"
+        },
+        {
+          "stockout_to_unit_day_holding": 1,
+          "cost": {
+            "seasonal_naive": 9038064.0,
+            "last_year": 8933783.0,
+            "tsb": 9504611.0,
+            "croston_sba": 9633031.0,
+            "gradient_boosting": 11761495.000000002
+          },
+          "lowest_cost": "last_year"
+        },
+        {
+          "stockout_to_unit_day_holding": 2,
+          "cost": {
+            "seasonal_naive": 9042099.0,
+            "last_year": 8936953.0,
+            "tsb": 9508353.0,
+            "croston_sba": 9636868.0,
+            "gradient_boosting": 11765548.000000002
+          },
+          "lowest_cost": "last_year"
+        },
+        {
+          "stockout_to_unit_day_holding": 5,
+          "cost": {
+            "seasonal_naive": 9054204.0,
+            "last_year": 8946463.0,
+            "tsb": 9519579.0,
+            "croston_sba": 9648379.0,
+            "gradient_boosting": 11777707.000000002
+          },
+          "lowest_cost": "last_year"
+        },
+        {
+          "stockout_to_unit_day_holding": 10,
+          "cost": {
+            "seasonal_naive": 9074379.0,
+            "last_year": 8962313.0,
+            "tsb": 9538289.0,
+            "croston_sba": 9667564.0,
+            "gradient_boosting": 11797972.000000002
+          },
+          "lowest_cost": "last_year"
+        },
+        {
+          "stockout_to_unit_day_holding": 20,
+          "cost": {
+            "seasonal_naive": 9114729.0,
+            "last_year": 8994013.0,
+            "tsb": 9575709.0,
+            "croston_sba": 9705934.0,
+            "gradient_boosting": 11838502.000000002
+          },
+          "lowest_cost": "last_year"
+        },
+        {
+          "stockout_to_unit_day_holding": 50,
+          "cost": {
+            "seasonal_naive": 9235779.0,
+            "last_year": 9089113.0,
+            "tsb": 9687969.0,
+            "croston_sba": 9821044.0,
+            "gradient_boosting": 11960092.000000002
+          },
+          "lowest_cost": "last_year"
+        }
+      ]
+    },
+    "random_30": {
+      "n_skus": 30,
+      "class_counts": {
+        "lumpy": 28,
+        "intermittent": 2
+      },
+      "models": {
+        "seasonal_naive": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 1.1998983352395476,
+            "mase": 0.8376399154350981
+          },
+          "classes": {
+            "intermittent": {
+              "rows": 168,
+              "wape": 1.5,
+              "mase": 0.2910990006741169
+            },
+            "lumpy": {
+              "rows": 2352,
+              "wape": 1.19797928123801,
+              "mase": 0.8766785522037398
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 4.1,
+            "unit_fill_rate": 0.9832888550006355,
+            "demand_units": 15738,
+            "unfilled_units": 263,
+            "average_daily_on_hand": 9299.583333333334
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 0.6,
+              "unit_fill_rate": 0.8936967848519507,
+              "demand_units": 15738,
+              "unfilled_units": 1673,
+              "average_daily_on_hand": 2796.1785714285716
+            },
+            "upper": {
+              "multiplier": 0.7,
+              "unit_fill_rate": 0.9054517727792604,
+              "demand_units": 15738,
+              "unfilled_units": 1488,
+              "average_daily_on_hand": 2953.190476190476
+            },
+            "upper_weight": 0.5362162162162188,
+            "expected_fill_rate": 0.9,
+            "expected_average_daily_on_hand": 2880.3709009009017
+          },
+          "intervals": {
+            "coverage": 0.9234126984126985,
+            "mean_width": 22.54126984126984,
+            "bootstrap_ci95": {
+              "wape": [
+                1.0437794511458258,
+                1.3918412215435945
+              ],
+              "mase": [
+                0.7406493687803072,
+                0.9394435410227407
+              ],
+              "average_daily_on_hand": [
+                7853.94613095238,
+                10270.974999999999
+              ]
+            }
+          }
+        },
+        "last_year": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 1.745456856017283,
+            "mase": 1.5027346984342034
+          },
+          "classes": {
+            "intermittent": {
+              "rows": 168,
+              "wape": 2.5,
+              "mase": 0.4785417595143559
+            },
+            "lumpy": {
+              "rows": 2352,
+              "wape": 1.7406317943471032,
+              "mase": 1.5758913369284784
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 4.5,
+            "unit_fill_rate": 0.9944719786504003,
+            "demand_units": 15738,
+            "unfilled_units": 87,
+            "average_daily_on_hand": 12115.357142857143
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 0.2,
+              "unit_fill_rate": 0.8966196467149574,
+              "demand_units": 15738,
+              "unfilled_units": 1627,
+              "average_daily_on_hand": 3974.9285714285716
+            },
+            "upper": {
+              "multiplier": 0.3,
+              "unit_fill_rate": 0.9050705299275639,
+              "demand_units": 15738,
+              "unfilled_units": 1494,
+              "average_daily_on_hand": 4132.583333333333
+            },
+            "upper_weight": 0.40000000000000263,
+            "expected_fill_rate": 0.9000000000000001,
+            "expected_average_daily_on_hand": 4037.9904761904763
+          },
+          "intervals": {
+            "coverage": 0.8992063492063492,
+            "mean_width": 27.70873015873016,
+            "bootstrap_ci95": {
+              "wape": [
+                1.5402376181528423,
+                1.9572025243242175
+              ],
+              "mase": [
+                1.178203733852517,
+                1.8465033513003255
+              ],
+              "average_daily_on_hand": [
+                9983.819642857145,
+                13629.434523809525
+              ]
+            }
+          }
+        },
+        "tsb": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 1.004493116543496,
+            "mase": 0.7430388432720253
+          },
+          "classes": {
+            "intermittent": {
+              "rows": 168,
+              "wape": 1.7845643315322293,
+              "mase": 0.34512538485231564
+            },
+            "lumpy": {
+              "rows": 2352,
+              "wape": 0.9995048110377489,
+              "mase": 0.7714612331591473
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 4.1,
+            "unit_fill_rate": 0.9799847502859321,
+            "demand_units": 15738,
+            "unfilled_units": 315,
+            "average_daily_on_hand": 8577.67857142857
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 0.7,
+              "unit_fill_rate": 0.8973821324183505,
+              "demand_units": 15738,
+              "unfilled_units": 1615,
+              "average_daily_on_hand": 2030.5714285714287
+            },
+            "upper": {
+              "multiplier": 0.8,
+              "unit_fill_rate": 0.9107256322277291,
+              "demand_units": 15738,
+              "unfilled_units": 1405,
+              "average_daily_on_hand": 2195.5238095238096
+            },
+            "upper_weight": 0.19619047619047597,
+            "expected_fill_rate": 0.8999999999999999,
+            "expected_average_daily_on_hand": 2062.933514739229
+          },
+          "intervals": {
+            "coverage": 0.8948412698412699,
+            "mean_width": 16.395500007733084,
+            "bootstrap_ci95": {
+              "wape": [
+                0.939795810665493,
+                1.076019187429275
+              ],
+              "mase": [
+                0.6804193389302424,
+                0.8118860400737739
+              ],
+              "average_daily_on_hand": [
+                7266.354166666665,
+                9477.290476190474
+              ]
+            }
+          }
+        },
+        "croston_sba": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 1.0347709921024624,
+            "mase": 1.109837598158354
+          },
+          "classes": {
+            "intermittent": {
+              "rows": 168,
+              "wape": 1.9157355886992646,
+              "mase": 0.6609976108541845
+            },
+            "lumpy": {
+              "rows": 2352,
+              "wape": 1.0291375057448924,
+              "mase": 1.141897597251509
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 4.5,
+            "unit_fill_rate": 0.9802389121870632,
+            "demand_units": 15738,
+            "unfilled_units": 311,
+            "average_daily_on_hand": 9192.988095238095
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 0.8,
+              "unit_fill_rate": 0.8936332443766679,
+              "demand_units": 15738,
+              "unfilled_units": 1674,
+              "average_daily_on_hand": 2069.0238095238096
+            },
+            "upper": {
+              "multiplier": 0.9,
+              "unit_fill_rate": 0.9073579870377431,
+              "demand_units": 15738,
+              "unfilled_units": 1458,
+              "average_daily_on_hand": 2230.1309523809523
+            },
+            "upper_weight": 0.4638888888888908,
+            "expected_fill_rate": 0.9,
+            "expected_average_daily_on_hand": 2143.7596230158733
+          },
+          "intervals": {
+            "coverage": 0.8992063492063492,
+            "mean_width": 16.32392423648739,
+            "bootstrap_ci95": {
+              "wape": [
+                0.9762612651147684,
+                1.0961562087471044
+              ],
+              "mase": [
+                1.04594218977646,
+                1.1797887808888996
+              ],
+              "average_daily_on_hand": [
+                7742.658333333334,
+                10216.357440476191
+              ]
+            }
+          }
+        },
+        "gradient_boosting": {
+          "forecast": {
+            "rows": 2520,
+            "wape": 0.8485299447383685,
+            "mase": 0.6347618806754887
+          },
+          "classes": {
+            "intermittent": {
+              "rows": 168,
+              "wape": 1.2376965918840142,
+              "mase": 0.3535857737050322
+            },
+            "lumpy": {
+              "rows": 2352,
+              "wape": 0.8460413487085332,
+              "mase": 0.6548458883162356
+            }
+          },
+          "frozen_policy_holdout": {
+            "multiplier": 4.8,
+            "unit_fill_rate": 0.9796670479095184,
+            "demand_units": 15738,
+            "unfilled_units": 320,
+            "average_daily_on_hand": 8859.72619047619
+          },
+          "matched_fill_retrospective": {
+            "status": "matched_in_expectation",
+            "lower": {
+              "multiplier": 1.3,
+              "unit_fill_rate": 0.8976998347947642,
+              "demand_units": 15738,
+              "unfilled_units": 1610,
+              "average_daily_on_hand": 2079.3928571428573
+            },
+            "upper": {
+              "multiplier": 1.4,
+              "unit_fill_rate": 0.9084381751175499,
+              "demand_units": 15738,
+              "unfilled_units": 1441,
+              "average_daily_on_hand": 2244.6666666666665
+            },
+            "upper_weight": 0.2142011834319575,
+            "expected_fill_rate": 0.9,
+            "expected_average_daily_on_hand": 2114.794702733165
+          },
+          "intervals": {
+            "coverage": 0.873015873015873,
+            "mean_width": 14.869995571235135,
+            "bootstrap_ci95": {
+              "wape": [
+                0.7865764509314752,
+                0.9008896155303509
+              ],
+              "mase": [
+                0.5637498120207665,
+                0.7080902238742159
+              ],
+              "average_daily_on_hand": [
+                7433.159821428572,
+                9901.603571428572
+              ]
+            }
+          }
+        }
+      },
+      "cost_sweep": [
+        {
+          "stockout_to_unit_day_holding": 0.5,
+          "cost": {
+            "seasonal_naive": 781296.5,
+            "last_year": 1017733.5,
+            "tsb": 720682.4999999999,
+            "croston_sba": 772366.5,
+            "gradient_boosting": 744377.0
+          },
+          "lowest_cost": "tsb"
+        },
+        {
+          "stockout_to_unit_day_holding": 1,
+          "cost": {
+            "seasonal_naive": 781428.0,
+            "last_year": 1017777.0,
+            "tsb": 720839.9999999999,
+            "croston_sba": 772522.0,
+            "gradient_boosting": 744537.0
+          },
+          "lowest_cost": "tsb"
+        },
+        {
+          "stockout_to_unit_day_holding": 2,
+          "cost": {
+            "seasonal_naive": 781691.0,
+            "last_year": 1017864.0,
+            "tsb": 721154.9999999999,
+            "croston_sba": 772833.0,
+            "gradient_boosting": 744857.0
+          },
+          "lowest_cost": "tsb"
+        },
+        {
+          "stockout_to_unit_day_holding": 5,
+          "cost": {
+            "seasonal_naive": 782480.0,
+            "last_year": 1018125.0,
+            "tsb": 722099.9999999999,
+            "croston_sba": 773766.0,
+            "gradient_boosting": 745817.0
+          },
+          "lowest_cost": "tsb"
+        },
+        {
+          "stockout_to_unit_day_holding": 10,
+          "cost": {
+            "seasonal_naive": 783795.0,
+            "last_year": 1018560.0,
+            "tsb": 723674.9999999999,
+            "croston_sba": 775321.0,
+            "gradient_boosting": 747417.0
+          },
+          "lowest_cost": "tsb"
+        },
+        {
+          "stockout_to_unit_day_holding": 20,
+          "cost": {
+            "seasonal_naive": 786425.0,
+            "last_year": 1019430.0,
+            "tsb": 726824.9999999999,
+            "croston_sba": 778431.0,
+            "gradient_boosting": 750617.0
+          },
+          "lowest_cost": "tsb"
+        },
+        {
+          "stockout_to_unit_day_holding": 50,
+          "cost": {
+            "seasonal_naive": 794315.0,
+            "last_year": 1022040.0,
+            "tsb": 736274.9999999999,
+            "croston_sba": 787761.0,
+            "gradient_boosting": 760217.0
+          },
+          "lowest_cost": "tsb"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "command": [
+      "python.exe",
+      "-u",
+      "stage_b4.py",
+      "--output",
+      "runtime/stage-b4-2026-12-12"
+    ],
+    "source_commit": "14febc12f385c84a08720fa772e3afc785033be1",
+    "protocol_commit": "6854f26f0ffbd7f230e646e634bf05441f4ef3dc",
+    "protocol_sha256": "dc7f328a7303ee4dbec893ceb21512a7d479d26436769e65f0575e3f00066171",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "os": "Windows-10-10.0.26300-SP0",
+    "seed": 42,
+    "bootstrap_seed": 73044,
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "xgboost": "2.0.1",
+      "openpyxl": "3.1.2"
+    }
+  },
+  "evidence_sha256": {
+    "random_30-holdout-forecasts.csv": "0306cb83b1b096cccb54d1a98b90334e8df24242f959151b6ca58f35cea32dc2",
+    "random_30-validation-freeze.json": "8a73d5e1c743edabcb691ae44a93518ce95752734434e4fecebbd642847c15ae",
+    "top_30-holdout-forecasts.csv": "8a71c9ef5aa01473ea80787f67bdfc6cd2ae8b4698f4667111f9fabcea65ae3a",
+    "top_30-validation-freeze.json": "f30d37287d71a5a7d553d454778e8bd55d327890f38796f0a8b296f3070cb1b7"
+  }
+}
